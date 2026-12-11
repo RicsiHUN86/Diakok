@@ -49,7 +49,17 @@ namespace Diakok
 
         private void Módosítás_Click(object sender, RoutedEventArgs e)
         {
-            
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+                d.név.keresztnév = keresztnevTextBox.Text;
+                d.név.vezetéknév = vezeteknevTextBox.Text;
+                d.telefonszám = telefonszamTextBox.Text;
+                d.emailcím = emailcimTextBox.Text;
+                d.zsebpénz = int.Parse(zsebpénzTextBox.Text);
+                d.telefonTípus = telefontipusComboBox.Text;
+                kiiras();
+            }
         }
         private void Kivalasztas(object sender, RoutedEventArgs e)
         {
