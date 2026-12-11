@@ -8,9 +8,11 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.IO;
 
 namespace Diakok
 {
+
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
@@ -19,6 +21,13 @@ namespace Diakok
         public MainWindow()
         {
             InitializeComponent();
+            Load();
+        }
+        private void Load()
+        {
+            var diakokstring = File.ReadAllText("diakok.json");
+            
+            
         }
     }
 }
