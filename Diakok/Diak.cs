@@ -6,15 +6,18 @@ namespace Diakok
 {
     public class Nev
     {
-        public string keresztnev { get; set; }
-        public string vezeteknev { get; set; }
+        public string keresztnév { get; set; }
+        public string vezetéknév { get; set; }
 
-
-
-        public Nev(string keresztnev, string vezeteknev)
+        public override string ToString()
         {
-            this.keresztnev = keresztnev;
-            this.vezeteknev = vezeteknev;
+            return vezetéknév + " " + keresztnév;
+        }
+
+        public Nev(string keresztnév, string vezetéknév)
+        {
+            this.keresztnév = keresztnév;
+            this.vezetéknév = vezetéknév;
         }
     }
     internal class Diak
