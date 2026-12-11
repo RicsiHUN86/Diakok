@@ -11,6 +11,7 @@ using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
 using System.Text.Encodings.Web;
+using System.Runtime.CompilerServices;
 
 namespace Diakok
 {
@@ -44,6 +45,32 @@ namespace Diakok
             };
             string fajlba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText("diakok.json", fajlba);
+        }
+
+        private void Módosítás_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
+        private void kiiras()
+        {
+            dataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize(diakok, options);
+            File.WriteAllText("diakok.json", fajlba);
+        }
+        private void Törlés_Click(object sender, RoutedEventArgs e)
+        {
+            if(dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
+                diakok.Remove(d);
+                kiiras();  
+            }
+
         }
     }
 }
