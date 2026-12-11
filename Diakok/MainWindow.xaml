@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True" />
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True" SelectionChanged="Kivalasztas"/>
         <StackPanel Grid.Column="0">
             <Label Content="Vezetéknév:" Margin="5" Padding="2"/>
             <TextBox x:Name="vezeteknevTextBox" Margin="5" Padding="2"/>
