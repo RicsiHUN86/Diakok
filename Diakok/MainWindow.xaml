@@ -7,6 +7,28 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <DataGrid x:Name="dataGrid" AutoGenerateColumns="True" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="True" />
+        <StackPanel Grid.Column="0">
+            <Label Content="Vezetéknév:" Margin="5"/>
+            <TextBox x:Name="vezeteknevTextBox" Margin="5"/>
+            <Label Content="Keresztnév:" Margin="5"/>
+            <TextBox x:Name="keresztnevTextBox" Margin="5"/>
+            <Label Content="Email cím:" Margin="5"/>
+            <TextBox x:Name="emailcimTextBox" Margin="5"/>
+            <Label Content="Telefonszám:" Margin="5"/>
+            <TextBox x:Name="telefonszamTextBox" Margin="5"/>
+            <Label Content="Zsebpénz:" Margin="5"/>
+            <TextBox Text="1000" x:Name="zsebpénzTextBox" Margin="5"/>
+            <ComboBox x:Name="telefontipusComboBox" Margin="5" SelectedIndex="1">
+                <ComboBoxItem Content="android"/>
+                <ComboBoxItem Content="iphone"/>
+                <ComboBoxItem Content="Egyéb"/>
+            </ComboBox>
+            <Button x:Name="Hozzáadás" Content="Hozzáadás" Margin="5" Click="Hozzáadás_Click"/>
+        </StackPanel>
     </Grid>
 </Window>

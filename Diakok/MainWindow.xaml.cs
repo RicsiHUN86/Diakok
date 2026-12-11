@@ -31,5 +31,13 @@ namespace Diakok
             diakok = JsonSerializer.Deserialize<List<Diak>>(diakokstring);
             dataGrid.ItemsSource = diakok;
         }
+        private void Hozzáadás_Click(object sender, RoutedEventArgs e)
+        {
+            Diak uj= new Diak(new Nev(keresztnevTextBox.Text, vezeteknevTextBox.Text), telefonszamTextBox.Text, emailcimTextBox.Text, int.Parse(zsebpénzTextBox.Text), telefontipusComboBox.Text);
+            diakok.Add(uj);
+            dataGrid.Items.Refresh();
+            string fajlba = JsonSerializer.Serialize(diakok);
+            File.WriteAllText("diakok.json", fajlba);
+        }
     }
 }
